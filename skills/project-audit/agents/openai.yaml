@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Audit"
+  short_description: "Review project health and rank fixes before approval"
+  default_prompt: "Use $project-audit to inspect this project read-only, rank findings by impact and risk, and wait for my approval before making changes."
