@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Design Rules"
+  short_description: "Build responsive interfaces and check spacing across devices"
+  default_prompt: "Use $ui-design-rules to implement the requested interface and verify responsive layout, states and accessibility."

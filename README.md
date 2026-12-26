@@ -1,8 +1,35 @@
 # Project Audit
 
-A portable, read-only review for coding agents. Get a ranked report in chat, then decide which measurements or changes to approve. No runtime dependencies or agent-specific scripts.
+Portable engineering audits and responsive UI design for coding agents. Get a ranked report in chat, then decide which measurements or changes to approve. No runtime dependencies or agent-specific scripts.
 
-## Install in a project
+## Two independent skills
+
+| Skill | Use |
+| --- | --- |
+| [project-audit](skills/project-audit/SKILL.md) | Read-only engineering and UI review. Findings require approval before edits. |
+| [ui-design-rules](skills/ui-design-rules/SKILL.md) | Build responsive interfaces on request. Review-only tasks stay read-only. |
+
+Install both globally with authenticated Git access, or omit `-g` for the current project.
+
+```sh
+npx skills add https://github.com/poudelarun/project-audit.git --skill project-audit ui-design-rules -g
+```
+
+## Examples
+
+| Prompt | Scope |
+| --- | --- |
+| `$project-audit full` | All 15 tracks |
+| `$project-audit ui` | Copy, spacing, components, interaction and rendered evidence |
+| `$project-audit spacing compare create and edit forms` | Field pairs, wrappers and sibling layouts |
+| `$project-audit anti-slop` | Redundant code and interface clutter |
+| `$ui-design-rules build a responsive invoice editor` | Implement the requested UI and check permitted viewport and state combinations |
+
+An audit reads source and existing authorized evidence. Approve runtime measurements separately from code changes. Missing rendered evidence stays unverified. Example approval wording is “Approve edits to A2 only. No runtime checks.”
+
+Both packages carry the same [responsive design standard](skills/ui-design-rules/references/ui-standard.md) so either works alone. Copy the entire skill directory, including references. For maintenance, edit the design skill's standard, copy it into the audit skill's references folder and check equality before release.
+
+## Install the audit alone
 
 Use a GitHub account with read access to this private repository. Authenticate Git with your usual credential manager, then run from the target project with Node.js and [Skills CLI](https://github.com/vercel-labs/skills).
 
@@ -22,7 +49,7 @@ git clone https://github.com/poudelarun/project-audit.git
 
 Copy the complete [project-audit folder](skills/project-audit) into your agent's skills directory, for example `.agents/skills/project-audit/` or `.claude/skills/project-audit/` in the target project. Reload the agent if needed. To update, pull the clone with `git pull --ff-only` and compare before copying again.
 
-For agents without native skills, attach [SKILL.md](skills/project-audit/SKILL.md) or give its local path and say “Follow the attached Project Audit instructions for this repository. Report in chat and stop for approval.” The entire workflow lives in that one file.
+For agents without native skills, attach [SKILL.md](skills/project-audit/SKILL.md) or give its local path and say “Follow the attached Project Audit instructions for this repository. Report in chat and stop for approval.” For interface work include the linked design standard too.
 
 ## Use
 
@@ -33,7 +60,7 @@ For agents without native skills, attach [SKILL.md](skills/project-audit/SKILL.m
 
 Expect a coverage summary and numbered findings with evidence, impact, risk, a proposed fix and a verification plan. Missing measurements stay unknown. Approval applies only to the named scope. For example, approving a local edit does not authorize publication.
 
-## Coverage
+## Engineering tracks 1–10
 
 Adapted from [Theo's ten prompts](https://x.com/theo/status/2136193752117252340). Open each original topic below. The skill keeps aggressive targets as hypotheses and defers all changes until approval.
 
